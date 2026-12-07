@@ -23,7 +23,6 @@
         "@babel/preset-env": "7.29.17",
         "@babel/preset-react": "7.29.17",
         "@thelabnyc/standards": "0.6.0",
-        "@types/eslint-config-prettier": "^6.11.3",
         "@types/react": "^19.1.2",
         "@types/react-dom": "^19.1.2",
         "@types/superagent": "8.1.11",
