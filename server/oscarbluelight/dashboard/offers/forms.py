@@ -95,7 +95,7 @@ class OrderDiscountSearchForm(forms.Form):
     def get_order_status_choices(self) -> list[tuple[str, str | StrOrPromise]]:
         return [("", "---------")] + [(v, v) for v in Order.all_statuses()]  # type: ignore[return-value]  # all_statuses() returns set[str], mismatch with tuple type
 
-    def get_payment_method_choices(self) -> list[tuple[str, StrOrPromise]]:
+    def get_payment_method_choices(self) -> list[tuple[str, str]]:
         return [("", "---------")] + [
             (src.code, src.name) for src in SourceType.objects.all()
         ]
