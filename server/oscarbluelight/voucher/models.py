@@ -2,7 +2,7 @@ from collections import Counter
 from collections.abc import Callable, Collection, Iterable, Sequence
 from datetime import datetime
 from functools import partial
-from typing import TYPE_CHECKING, Any, Self
+from typing import TYPE_CHECKING, Any, ClassVar, Self
 import time
 
 from django.conf import settings
@@ -78,7 +78,7 @@ class Voucher(AbstractVoucher):
     OPEN, SUSPENDED = "Open", "Suspended"
     status = models.CharField(_("Status"), max_length=64, default=OPEN)
 
-    objects = VoucherManager()
+    objects: ClassVar[VoucherManager] = VoucherManager()
 
     class Meta:
         base_manager_name = "objects"
