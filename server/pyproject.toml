@@ -43,7 +43,7 @@ dev = [
     "types-psycopg2 (>=2.9.21.20261206,<3)",
     "djangorestframework-stubs (==3.18.2)",
     "django-oscar-stubs (>=4.2.0)",
-    "tox-uv>=1.37.11",
+    "tox-uv>=1.37.12",
 ]
 
 [tool.hatch.metadata]
