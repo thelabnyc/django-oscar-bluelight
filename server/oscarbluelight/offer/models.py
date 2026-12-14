@@ -381,9 +381,13 @@ class Benefit(AbstractBenefit):
                 and not Klass.objects.filter(pk=self.pk).exists()  # type: ignore[attr-defined]  # dynamic proxy class loaded at runtime
             ):
                 child = Klass()
-                for field in Klass._meta.concrete_fields:  # type: ignore[attr-defined]  # Django _meta API not fully typed
-                    if hasattr(self, field.attname):
-                        setattr(child, field.attname, getattr(self, field.attname))
+                for model_field in Klass._meta.concrete_fields:  # type: ignore[attr-defined]  # Django _meta API not fully typed
+                    if hasattr(self, model_field.attname):
+                        setattr(
+                            child,
+                            model_field.attname,
+                            getattr(self, model_field.attname),
+                        )
                 setattr(child, Klass._meta.pk.attname, self.pk)  # type: ignore[attr-defined]  # Django _meta API not fully typed
                 child.save()
         return ret
@@ -532,9 +536,13 @@ class Condition(AbstractCondition):
                 and not Klass.objects.filter(pk=self.pk).exists()  # type: ignore[attr-defined]  # dynamic proxy class loaded at runtime
             ):
                 child = Klass()
-                for field in Klass._meta.concrete_fields:  # type: ignore[attr-defined]  # Django _meta API not fully typed
-                    if hasattr(self, field.attname):
-                        setattr(child, field.attname, getattr(self, field.attname))
+                for model_field in Klass._meta.concrete_fields:  # type: ignore[attr-defined]  # Django _meta API not fully typed
+                    if hasattr(self, model_field.attname):
+                        setattr(
+                            child,
+                            model_field.attname,
+                            getattr(self, model_field.attname),
+                        )
                 setattr(child, Klass._meta.pk.attname, self.pk)  # type: ignore[attr-defined]  # Django _meta API not fully typed
                 child.save()
         return ret
