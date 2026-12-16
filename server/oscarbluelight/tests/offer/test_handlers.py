@@ -1,7 +1,12 @@
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 from unittest.mock import ANY, MagicMock, patch
 
 from django.test import TestCase, override_settings
+from oscar.core.loading import get_model
+
+Order = get_model("order", "Order")
+OrderDiscount = get_model("order", "OrderDiscount")
 
 
 class TestQueueRecalculateOfferApplicationTotals(TestCase):
@@ -104,3 +109,47 @@ class TestQueueRecalculateOfferApplicationTotals(TestCase):
         mock_using.enqueue.assert_called_once()
         (timestamp,), _ = mock_using.enqueue.call_args
         self.assertIsInstance(timestamp, float)
+
+    def _make_discount(self, number: str) -> OrderDiscount:
+        order = Order.objects.create(
+            number=number,
+            total_incl_tax=Decimal("10.00"),
+            total_excl_tax=Decimal("10.00"),
+        )
+        return OrderDiscount.objects.create(
+            order=order,
+            amount=Decimal("2.00"),
+            frequency=1,
+        )
+
+    @override_settings(BLUELIGHT_OFFER_RECALC_DELAY=timedelta(seconds=0))
+    def test_order_discount_queryset_delete_queues_recalculation(self) -> None:
+        discount = self._make_discount("100001")
+
+        with (
+            patch("oscarbluelight.offer.handlers.transaction") as mock_transaction,
+            patch("oscarbluelight.offer.handlers.tasks") as mock_tasks,
+        ):
+            mock_transaction.on_commit.side_effect = lambda fn: fn()
+
+            discount.order.discounts.all().delete()
+
+            mock_tasks.recalculate_offer_application_totals.enqueue.assert_called_once_with(
+                ANY,
+            )
+
+    @override_settings(BLUELIGHT_OFFER_RECALC_DELAY=timedelta(seconds=0))
+    def test_order_discount_instance_delete_queues_recalculation(self) -> None:
+        discount = self._make_discount("100002")
+
+        with (
+            patch("oscarbluelight.offer.handlers.transaction") as mock_transaction,
+            patch("oscarbluelight.offer.handlers.tasks") as mock_tasks,
+        ):
+            mock_transaction.on_commit.side_effect = lambda fn: fn()
+
+            discount.delete()
+
+            mock_tasks.recalculate_offer_application_totals.enqueue.assert_called_once_with(
+                ANY,
+            )

@@ -4,7 +4,7 @@ from typing import Any
 
 from django.conf import settings
 from django.db import transaction
-from django.db.models.signals import m2m_changed, post_migrate, post_save
+from django.db.models.signals import m2m_changed, post_delete, post_migrate, post_save
 from django.dispatch import receiver
 from django.utils import timezone
 from oscar.core.loading import get_model
@@ -75,12 +75,19 @@ def post_migrate_ensure_all_system_groups_exist(
     ensure_all_system_groups_exist()
 
 
-# Whenever an Order or an OrderDiscount is either created or changed, queue a task
-# to recalculate the Offer application totals. Run this update task in the
-# background since it has the potential to be a little slow, and it should be
-# fine if the stats/usage data is a few seconds behind.
+# Whenever an Order is created/changed or an OrderDiscount is created, changed,
+# or deleted, queue a task to recalculate the Offer application totals. Run this
+# update task in the background since it has the potential to be a little slow,
+# and it should be fine if the stats/usage data is a few seconds behind.
+#
+# Trade-off: connecting post_delete on OrderDiscount disables Django's Collector
+# fast-delete for OrderDiscount rows and schedules one on_commit enqueue per
+# deleted row (matching post_save). Redundant executions are skipped in the
+# worker via ViewRefreshLog.is_refresh_needed; if bulk order purges ever become
+# common, coalesce enqueues per transaction.
 @receiver(post_save, sender=Order)
 @receiver(post_save, sender=OrderDiscount)
+@receiver(post_delete, sender=OrderDiscount)
 def queue_recalculate_offer_application_totals(
     sender: type[Order | OrderDiscount],
     **kwargs: Any,
