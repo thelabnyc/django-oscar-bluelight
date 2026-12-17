@@ -1,3 +1,15 @@
+## v6.4.1 (2026-12-16)
+
+### Fix
+
+- recalculate offer totals when discounts are deleted
+- **lint**: rename loop variable that shadows dataclasses.field
+- **types**: satisfy django-stubs 6.1.3 on Voucher.objects and payment method choices
+- **deps**: pass cssnano 10 the imported default preset
+- fail the build if any apt source stays on HTTP (#37684)
+- fetch Debian packages over HTTPS (#37684)
+- **deps**: update dependency thelabdb to >=0.9.0
+
 ## v6.4.0 (2026-10-30)
 
 ### Feat
