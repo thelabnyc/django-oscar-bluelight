@@ -19,8 +19,8 @@
         "tslib": "^2.8.1"
     },
     "devDependencies": {
-        "@babel/core": "7.29.19",
-        "@babel/preset-env": "7.29.17",
+        "@babel/core": "7.29.20",
+        "@babel/preset-env": "7.29.20",
         "@babel/preset-react": "7.29.17",
         "@thelabnyc/standards": "0.6.1",
         "@types/react": "^19.1.2",
