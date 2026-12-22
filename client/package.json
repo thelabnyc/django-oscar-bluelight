@@ -22,7 +22,7 @@
         "@babel/core": "7.29.21",
         "@babel/preset-env": "7.29.20",
         "@babel/preset-react": "7.29.17",
-        "@thelabnyc/standards": "0.6.1",
+        "@thelabnyc/standards": "0.7.1",
         "@types/react": "^19.1.2",
         "@types/react-dom": "^19.1.2",
         "@types/superagent": "8.1.11",
