@@ -37,7 +37,7 @@ CMD ["webpack", "--watch"]
 # =============================================================================
 # Python / Django Application Server
 # =============================================================================
-FROM registry.gitlab.com/thelabnyc/python:3.15@sha256:aeb1c3116a17c195bcc83d39a8a758d0b0c25e56fb80e420b90036f601ccc25e AS server
+FROM registry.gitlab.com/thelabnyc/python:3.15@sha256:7fa7a7a538bc63b55ba5cb41f9e6b3ccc9acca58b75c8a030073f8c2da0d21df AS server
 
 RUN mkdir -p /oscarbluelight/server /oscarbluelight/client
 WORKDIR /oscarbluelight/server
