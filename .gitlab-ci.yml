@@ -21,12 +21,6 @@ services:
   - postgres:latest@sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280
   - redis:latest@sha256:298e5b3bc566bade82f46ad5511777a4a07a294097ce16ada2f6a42be5239df5
 
-cache:
-  key: '$CI_PROJECT_NAME'
-  paths:
-    - node_modules
-    - $HOME/.cache/pip
-
 include:
   - component: gitlab.com/thelabnyc/thelab-ci-components/review@0.12.0
   - component: gitlab.com/thelabnyc/thelab-ci-components/precommit@0.12.0
@@ -55,7 +49,15 @@ test:
   coverage: '/^TOTAL.+?(\d+\%)$/'
   parallel:
     matrix:
+      # The first entry of each list runs every env the others don't, so an env
+      # added to tox.ini can't get skipped.
       - IMAGE: "3.14"
-        TOX_SKIP_ENV: "^(?!py314-)"
+        TOX_SKIP_ENV:
+          - "^(?!py314-)|.*django(600|610)"
+          - "^(?!py314-.*django600)"
+          - "^(?!py314-.*django610)"
       - IMAGE: "3.15"
-        TOX_SKIP_ENV: "^(?!py315-)"
+        TOX_SKIP_ENV:
+          - "^(?!py315-)|.*django(600|610)"
+          - "^(?!py315-.*django600)"
+          - "^(?!py315-.*django610)"
