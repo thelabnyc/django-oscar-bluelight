@@ -22,10 +22,10 @@ services:
   - redis:latest@sha256:298e5b3bc566bade82f46ad5511777a4a07a294097ce16ada2f6a42be5239df5
 
 include:
-  - component: gitlab.com/thelabnyc/thelab-ci-components/review@0.12.0
-  - component: gitlab.com/thelabnyc/thelab-ci-components/precommit@0.12.0
-  - component: gitlab.com/thelabnyc/thelab-ci-components/publish-gitlab-release@0.12.0
-  - component: gitlab.com/thelabnyc/thelab-ci-components/publish-to-pypi@0.12.0
+  - component: gitlab.com/thelabnyc/thelab-ci-components/review@0.13.0
+  - component: gitlab.com/thelabnyc/thelab-ci-components/precommit@0.13.0
+  - component: gitlab.com/thelabnyc/thelab-ci-components/publish-gitlab-release@0.13.0
+  - component: gitlab.com/thelabnyc/thelab-ci-components/publish-to-pypi@0.13.0
     inputs:
       pkg_dir: server/
 
